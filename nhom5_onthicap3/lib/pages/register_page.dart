@@ -1,8 +1,10 @@
 import 'package:bcrypt/bcrypt.dart';
 import 'package:flutter/material.dart';
+import 'package:nhom5_onthicap3/helpers/helper.dart';
 import 'package:nhom5_onthicap3/models/role.dart';
 import 'package:nhom5_onthicap3/models/user.dart';
 import 'package:nhom5_onthicap3/repositories/role_repository.dart';
+import 'package:nhom5_onthicap3/repositories/user_repository.dart';
 
 class RegisterPage extends StatefulWidget {
   final String title;
@@ -292,10 +294,12 @@ class _RegisterPageState extends State<RegisterPage> {
         password: password,
         givenName: _givenNameController.text.trim(),
         surname: _surnameController.text.trim(),
+        fullName: '',
+        passwordHash: '',
       );
 
       // Insert into database
-      int ret = await UserRepository.add(obj);
+      int ret = await UserRepository.create(obj);
 
       if (!mounted) return;
 
