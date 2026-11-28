@@ -1,4 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:nhom5_onthicap3/page/home_page.dart';
+import 'package:nhom5_onthicap3/pages/login_page.dart';
+import 'package:nhom5_onthicap3/pages/register_page.dart';
+import 'package:sqflite_common_ffi/sqflite_common_ffi.dart';
 
 void main() {
   sqfliteFfiInit();

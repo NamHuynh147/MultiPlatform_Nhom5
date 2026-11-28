@@ -1,81 +1,43 @@
 # Flutter / Dart
-.dart_tool/
-.packages
-.pub-cache/
-.pub/
-build/
-
-.flutter-plugins
-.flutter-plugins-dependencies
+**/.dart_tool/
+**/.packages
+**/.pub-cache/
+**/.pub/
+**/build/
+**/coverage/
+**/doc/api/
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+**/flutter/ephemeral/
 
 # IDE
 .idea/
 .vscode/
 *.iml
-
-# OS
-.DS_Store
-
-# Android / iOS
-android/.gradle/
-android/local.properties
-android/app/debug
-android/app/profile
-android/app/release
-ios/Pods/
-ios/.symlinks/
-
-.env
-*.env
-# Miscellaneous
-*.class
-*.log
-*.pyc
-*.swp
-.DS_Store
-.atom/
-.build/
-.buildlog/
-.history
-.svn/
-.swiftpm/
-migrate_working_dir/
-
-# IntelliJ / Android Studio / VS Code
-*.iml
 *.ipr
 *.iws
-.idea/
-.vscode/
 
-# Flutter / Dart / Pub
-**/doc/api/
-**/ios/Flutter/.last_build_id
-.dart_tool/
-.flutter-plugins
-.flutter-plugins-dependencies
-.packages
-.pub-cache/
-.pub/
-/build/
-coverage/
-
-# Symbolication & Obfuscation
-app.*.symbols
-app.*.map.json
+# Environment and secrets
+.env
+*.env
+!.env.example
+**/*.jks
+**/*.keystore
+**/key.properties
 
 # Android
-/android/app/debug
-/android/app/profile
-/android/app/release
-/android/.gradle/
-/android/captures/
-/android/gradlew
-/android/gradlew.bat
-/android/local.properties
+**/android/.gradle/
+**/android/app/.gradle/
+**/android/.cxx/
+**/gradle/wrapper/gradle-wrapper.jar
+**/android/captures/
+**/android/local.properties
+**/android/gradlew
+**/android/gradlew.bat
+**/android/app/debug/
+**/android/app/profile/
+**/android/app/release/
 **/android/**/GeneratedPluginRegistrant.java
-*.jks
-*.keystore
 
 # iOS / macOS
 **/ios/**/*.mode1v3
@@ -94,22 +56,41 @@ app.*.map.json
 **/ios/**/profile
 **/ios/**/xcuserdata
 **/ios/.generated/
+**/ios/Flutter/.last_build_id
 **/ios/Flutter/App.framework
 **/ios/Flutter/Flutter.framework
 **/ios/Flutter/Flutter.podspec
 **/ios/Flutter/Generated.xcconfig
-**/ios/Flutter/ephemeral/
 **/ios/Flutter/app.flx
 **/ios/Flutter/app.zip
 **/ios/Flutter/flutter_assets/
 **/ios/Flutter/flutter_export_environment.sh
 **/ios/ServiceDefinitions.json
+**/macos/Flutter/ephemeral/
+**/macos/Pods/
+**/macos/.symlinks/
+**/macos/**/xcuserdata
+
+# Generated Flutter files
 **/ios/Runner/GeneratedPluginRegistrant.*
 
-# Environment & Secrets
-.env
-*.env
-!.env.example
-
-# FVM (Flutter Version Management)
+# FVM
 .fvm/
+
+# Generated or temporary files
+*.class
+*.log
+*.pyc
+*.swp
+.atom/
+.build/
+.buildlog/
+.history
+.svn/
+.swiftpm/
+migrate_working_dir/
+
+# OS-specific
+.DS_Store
+Thumbs.db
+/devbranch

@@ -12,7 +12,8 @@ class User {
     required this.email,
     required this.passwordHash,
     this.role = 'student',
-    this.createdAt, required int roleId,
+    this.createdAt,
+    required int roleId,
   });
 
   factory User.fromMap(Map<String, dynamic> map) => User(
@@ -22,6 +23,7 @@ class User {
     passwordHash: map['password_hash'] as String,
     role: map['role'] as String? ?? 'student',
     createdAt: map['created_at'] as String?,
+    roleId: 1,
   );
 
   Map<String, dynamic> toMap() => {
