@@ -1,5 +1,9 @@
 import 'package:bcrypt/bcrypt.dart';
 import 'package:flutter/material.dart';
+import 'package:on_thi_thpt/helpers/helper.dart';
+import 'package:on_thi_thpt/helpers/session_helper.dart';
+import 'package:on_thi_thpt/models/user.dart';
+import 'package:on_thi_thpt/repositories/user_repository.dart';
 
 class LoginPage extends StatefulWidget {
   final String _title;
@@ -54,27 +58,25 @@ class _LoginPageState extends State<LoginPage> {
     Navigator.pop(context, false);
   }
 
-  void _onLogin() async {}
-
-  // void _onLogin() async {
-  //   String email = _emailController.text.trim();
-  //   Member? member = await MemberRepository.getMemberByEmail(email);
-  //   if (member == null) {
-  //     setState(() {
-  //       _error = "Email invalid";
-  //     });
-  //   } else {
-  //     if (BCrypt.checkpw(_passwordController.text.trim(), member.password)) {
-  //       _error = null;
-  //       await SessionHelper.save(member);
-  //       if (!mounted) return;
-  //       showMessage(context, 'Login Success');
-  //       Navigator.pop(context, true);
-  //     } else {
-  //       setState(() {
-  //         _error = "Password invalid";
-  //       });
-  //     }
-  //   }
-  // }
+  void _onLogin() async {
+    String email = _emailController.text.trim();
+    User? user = await UserRepository().getByEmail(email);
+    if (user == null) {
+      setState(() {
+        _error = "Email invalid";
+      });
+    } else {
+      if (BCrypt.checkpw(_passwordController.text.trim(), user.passwordHash)) {
+        _error = null;
+        await SessionHelper.save(user);
+        if (!mounted) return;
+        showMessage(context, 'Login Success');
+        Navigator.pop(context, true);
+      } else {
+        setState(() {
+          _error = "Password invalid";
+        });
+      }
+    }
+  }
 }

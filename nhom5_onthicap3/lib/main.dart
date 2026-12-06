@@ -1,13 +1,23 @@
 import 'package:flutter/material.dart';
-import 'package:nhom5_onthicap3/page/home_page.dart';
-import 'package:nhom5_onthicap3/pages/login_page.dart';
-import 'package:nhom5_onthicap3/pages/register_page.dart';
-import 'package:sqflite_common_ffi/sqflite_common_ffi.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:on_thi_thpt/pages/login_page.dart';
+import 'package:on_thi_thpt/pages/register_page.dart';
+import 'package:on_thi_thpt/providers/progress_provider.dart';
+import 'package:on_thi_thpt/screens/home_shell.dart';
+import 'package:provider/provider.dart';
+import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
   sqfliteFfiInit();
   databaseFactory = databaseFactoryFfi;
-  runApp(const MainApp());
+  final progress = await ProgressProvider.create();
+  runApp(
+    ChangeNotifierProvider<ProgressProvider>.value(
+      value: progress,
+      child: const MainApp(),
+    ),
+  );
 }
 
 class MainApp extends StatelessWidget {
@@ -16,16 +26,31 @@ class MainApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      title: 'Ôn thi tốt nghiệp THPT',
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(
+        useMaterial3: true,
+        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF1565C0)),
+      ),
+      darkTheme: ThemeData(
+        useMaterial3: true,
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: const Color(0xFF1565C0),
+          brightness: Brightness.dark,
+        ),
+      ),
+      locale: const Locale('vi'),
+      supportedLocales: const [Locale('vi'), Locale('en')],
+      localizationsDelegates: const [
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
       initialRoute: '/',
       routes: {
-        "/": (context) => HomePage(title: 'Trek Bikes'),
-        "/login": (context) => LoginPage(title: 'Login'),
-        "/register": (context) => RegisterPage(title: 'Register'),
-        // "/role": (context) => RolePage(title: 'Role'),
-        // "/member": (context) => MemberPage(title: 'Member'),
-        // "/profile": (context) => ProfilePage(title: 'Profile'),
-        // "/details": (context) => DetailsPage(title: 'Detail'),
-        // "/cart": (context) => CartPage(title: 'Cart'),
+        "/": (context) => const HomeShell(),
+        "/login": (context) => LoginPage(title: 'Đăng nhập'),
+        "/register": (context) => RegisterPage(title: 'Đăng ký'),
       },
     );
   }

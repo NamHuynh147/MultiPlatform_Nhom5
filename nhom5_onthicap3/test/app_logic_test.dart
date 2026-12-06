@@ -2,13 +2,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:on_thi_thpt/data/flashcards_data.dart';
 import 'package:on_thi_thpt/data/questions_data.dart';
 import 'package:on_thi_thpt/data/subjects_data.dart';
-import 'package:on_thi_thpt/models/question.dart';
+import 'package:on_thi_thpt/models/quiz_question.dart';
 import 'package:on_thi_thpt/utils/text_utils.dart';
 
 void main() {
   group('Chấm điểm câu hỏi', () {
     test('trắc nghiệm nhiều lựa chọn', () {
-      const q = Question.mc(
+      const q = QuizQuestion.mc(
         id: 'x-q1',
         subjectId: 'x',
         topic: 't',
@@ -25,7 +25,7 @@ void main() {
     });
 
     test('đúng/sai tính theo số ý đúng: 0 / 0,1 / 0,25 / 0,5 / 1', () {
-      const q = Question.tf(
+      const q = QuizQuestion.tf(
         id: 'x-q2',
         subjectId: 'x',
         topic: 't',
@@ -50,7 +50,7 @@ void main() {
     });
 
     test('trả lời ngắn bỏ qua khoảng trắng, dấu phẩy thập phân', () {
-      const q = Question.sa(
+      const q = QuizQuestion.sa(
         id: 'x-q3',
         subjectId: 'x',
         topic: 't',

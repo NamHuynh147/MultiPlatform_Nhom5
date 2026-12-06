@@ -1,4 +1,3 @@
-// TODO Implement this library.
 import 'package:path/path.dart';
 import 'package:sqflite_common_ffi/sqflite_common_ffi.dart';
 
@@ -23,9 +22,9 @@ class DbHelper {
 
     await db.execute("""
       INSERT INTO users (id, full_name, email, password_hash, role) VALUES
-      (1, 'Nguyễn Văn An', 'admin@eduvn.edu.vn', 'hash_admin_123', 'admin'),
-      (2, 'Trần Thị Minh Châu', 'chau.ttm@eduvn.edu.vn', 'hash_teacher_123', 'teacher'),
-      (3, 'Lê Hoàng Nam', 'nam.lh@eduvn.edu.vn', 'hash_student_123', 'student');
+      (1, 'Nguyễn Văn An', 'admin@eduvn.edu.vn', '\$2b\$10\$hhi9HRd6xO4zrMxYYUF0KeOmzYYyDoH83roasCUEETrVunAcGebxO', 'admin'),
+      (2, 'Trần Thị Minh Châu', 'chau.ttm@eduvn.edu.vn', '\$2b\$10\$V6PyfVu8o1GWIaDKxy1Cyu/c8grQQPjKYTu3v44QkTCslZqRbPHXy', 'teacher'),
+      (3, 'Lê Hoàng Nam', 'nam.lh@eduvn.edu.vn', '\$2b\$10\$fdRzY7saDR6vU1Q9xBP65uONIvzZTq7LVfZw6Jxpzn.0G4jA0Hwxm', 'student');
     """);
 
     // 2. Bảng môn học & chuyên đề (subjects, topics)
