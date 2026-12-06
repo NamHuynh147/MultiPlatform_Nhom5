@@ -1,9 +1,9 @@
 import 'package:bcrypt/bcrypt.dart';
 import 'package:flutter/material.dart';
-import 'package:on_thi_thpt/models/role.dart';
-import 'package:on_thi_thpt/models/user.dart';
-import 'package:on_thi_thpt/repositories/role_repository.dart';
-import 'package:on_thi_thpt/repositories/user_repository.dart';
+import 'package:nhom5_onthicap3/models/role.dart';
+import 'package:nhom5_onthicap3/models/user.dart';
+import 'package:nhom5_onthicap3/repositories/role_repository.dart';
+import 'package:nhom5_onthicap3/repositories/user_repository.dart';
 
 class RegisterPage extends StatefulWidget {
   final String title;

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import 'package:on_thi_thpt/screens/home_screen.dart';
-import 'package:on_thi_thpt/screens/stats_screen.dart';
+import 'package:nhom5_onthicap3/screens/home_screen.dart';
+import 'package:nhom5_onthicap3/screens/stats_screen.dart';
 
 /// Khung chính với thanh điều hướng dưới: Trang chủ / Tiến độ.
 class HomeShell extends StatefulWidget {

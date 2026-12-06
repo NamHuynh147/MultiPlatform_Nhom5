@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:on_thi_thpt/helpers/helper.dart';
-import 'package:on_thi_thpt/helpers/session_helper.dart';
+import 'package:nhom5_onthicap3/helpers/helper.dart';
+import 'package:nhom5_onthicap3/helpers/session_helper.dart';
 
 /// Nút tài khoản trên AppBar: chưa đăng nhập thì hiện Đăng nhập / Đăng ký,
 /// đã đăng nhập thì hiện email và nút Đăng xuất.

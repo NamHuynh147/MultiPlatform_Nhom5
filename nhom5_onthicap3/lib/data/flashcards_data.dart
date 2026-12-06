@@ -1,4 +1,4 @@
-import 'package:on_thi_thpt/models/flashcard.dart';
+import 'package:nhom5_onthicap3/models/flashcard.dart';
 
 List<Flashcard> _cards(String subjectId, List<List<String>> rows) {
   final result = <Flashcard>[];

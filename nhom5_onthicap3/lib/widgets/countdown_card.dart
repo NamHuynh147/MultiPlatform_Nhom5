@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import 'package:on_thi_thpt/providers/progress_provider.dart';
-import 'package:on_thi_thpt/utils/format.dart';
+import 'package:nhom5_onthicap3/providers/progress_provider.dart';
+import 'package:nhom5_onthicap3/utils/format.dart';
 
 /// Thẻ đếm ngược đến kỳ thi. Chạm vào nút lịch để đổi ngày thi.
 class CountdownCard extends StatelessWidget {

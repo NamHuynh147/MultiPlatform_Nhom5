@@ -1,4 +1,4 @@
-import 'package:on_thi_thpt/utils/text_utils.dart';
+import 'package:nhom5_onthicap3/utils/text_utils.dart';
 
 const String _upperLetters = 'ABCD';
 const String _lowerLetters = 'abcd';

@@ -1,4 +1,4 @@
-import 'package:on_thi_thpt/models/quiz_question.dart';
+import 'package:nhom5_onthicap3/models/quiz_question.dart';
 
 /// Ngân hàng câu hỏi mẫu. Hãy bổ sung thêm câu hỏi theo cùng định dạng.
 ///

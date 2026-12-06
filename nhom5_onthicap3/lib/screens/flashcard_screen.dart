@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import 'package:on_thi_thpt/data/flashcards_data.dart';
-import 'package:on_thi_thpt/models/flashcard.dart';
-import 'package:on_thi_thpt/models/quiz_subject.dart';
-import 'package:on_thi_thpt/providers/progress_provider.dart';
+import 'package:nhom5_onthicap3/data/flashcards_data.dart';
+import 'package:nhom5_onthicap3/models/flashcard.dart';
+import 'package:nhom5_onthicap3/models/quiz_subject.dart';
+import 'package:nhom5_onthicap3/providers/progress_provider.dart';
 
 /// Học flashcard: chạm vào thẻ để lật, rồi đánh dấu "Đã nhớ" / "Chưa nhớ".
 class FlashcardScreen extends StatefulWidget {

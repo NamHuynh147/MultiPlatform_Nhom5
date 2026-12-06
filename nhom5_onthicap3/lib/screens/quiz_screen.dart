@@ -3,13 +3,13 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import 'package:on_thi_thpt/models/quiz_question.dart';
-import 'package:on_thi_thpt/models/quiz_result.dart';
-import 'package:on_thi_thpt/models/quiz_subject.dart';
-import 'package:on_thi_thpt/providers/progress_provider.dart';
-import 'package:on_thi_thpt/utils/format.dart';
-import 'package:on_thi_thpt/widgets/question_view.dart';
-import 'package:on_thi_thpt/screens/result_screen.dart';
+import 'package:nhom5_onthicap3/models/quiz_question.dart';
+import 'package:nhom5_onthicap3/models/quiz_result.dart';
+import 'package:nhom5_onthicap3/models/quiz_subject.dart';
+import 'package:nhom5_onthicap3/providers/progress_provider.dart';
+import 'package:nhom5_onthicap3/utils/format.dart';
+import 'package:nhom5_onthicap3/widgets/question_view.dart';
+import 'package:nhom5_onthicap3/screens/result_screen.dart';
 
 const String kModePractice = 'Luyện tập';
 const String kModeExam = 'Thi thử';

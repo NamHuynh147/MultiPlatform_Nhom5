@@ -1,5 +1,5 @@
-import 'package:on_thi_thpt/helpers/db_helper.dart';
-import 'package:on_thi_thpt/models/role.dart';
+import 'package:nhom5_onthicap3/helpers/db_helper.dart';
+import 'package:nhom5_onthicap3/models/role.dart';
 import 'package:sqflite_common_ffi/sqflite_common_ffi.dart';
 
 class RoleRepository {

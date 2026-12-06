@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:on_thi_thpt/data/flashcards_data.dart';
-import 'package:on_thi_thpt/data/questions_data.dart';
-import 'package:on_thi_thpt/data/subjects_data.dart';
-import 'package:on_thi_thpt/models/quiz_question.dart';
-import 'package:on_thi_thpt/utils/text_utils.dart';
+import 'package:nhom5_onthicap3/data/flashcards_data.dart';
+import 'package:nhom5_onthicap3/data/questions_data.dart';
+import 'package:nhom5_onthicap3/data/subjects_data.dart';
+import 'package:nhom5_onthicap3/models/quiz_question.dart';
+import 'package:nhom5_onthicap3/utils/text_utils.dart';
 
 void main() {
   group('Chấm điểm câu hỏi', () {

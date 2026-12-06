@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:on_thi_thpt/pages/login_page.dart';
-import 'package:on_thi_thpt/pages/register_page.dart';
-import 'package:on_thi_thpt/providers/progress_provider.dart';
-import 'package:on_thi_thpt/screens/home_shell.dart';
+import 'package:nhom5_onthicap3/pages/login_page.dart';
+import 'package:nhom5_onthicap3/pages/register_page.dart';
+import 'package:nhom5_onthicap3/providers/progress_provider.dart';
+import 'package:nhom5_onthicap3/screens/home_shell.dart';
 import 'package:provider/provider.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 

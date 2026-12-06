@@ -3,9 +3,9 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:on_thi_thpt/data/subjects_data.dart';
-import 'package:on_thi_thpt/models/quiz_result.dart';
-import 'package:on_thi_thpt/models/quiz_subject.dart';
+import 'package:nhom5_onthicap3/data/subjects_data.dart';
+import 'package:nhom5_onthicap3/models/quiz_result.dart';
+import 'package:nhom5_onthicap3/models/quiz_subject.dart';
 
 /// Ngày thi mặc định (chỉ là ước lượng). Học sinh tự cập nhật theo lịch chính
 /// thức của Bộ Giáo dục và Đào tạo ngay trong ứng dụng.

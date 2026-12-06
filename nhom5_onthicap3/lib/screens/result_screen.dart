@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
-import 'package:on_thi_thpt/models/quiz_question.dart';
-import 'package:on_thi_thpt/models/quiz_result.dart';
-import 'package:on_thi_thpt/models/quiz_subject.dart';
-import 'package:on_thi_thpt/utils/format.dart';
-import 'package:on_thi_thpt/screens/quiz_screen.dart';
+import 'package:nhom5_onthicap3/models/quiz_question.dart';
+import 'package:nhom5_onthicap3/models/quiz_result.dart';
+import 'package:nhom5_onthicap3/models/quiz_subject.dart';
+import 'package:nhom5_onthicap3/utils/format.dart';
+import 'package:nhom5_onthicap3/screens/quiz_screen.dart';
 
 /// Kết quả sau khi nộp bài, kèm phần xem lại từng câu.
 class ResultScreen extends StatelessWidget {

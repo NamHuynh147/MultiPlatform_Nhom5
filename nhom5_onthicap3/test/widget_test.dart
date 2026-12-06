@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:on_thi_thpt/pages/login_page.dart';
+import 'package:nhom5_onthicap3/pages/login_page.dart';
 
 void main() {
   testWidgets('LoginPage hiển thị form đăng nhập', (WidgetTester tester) async {

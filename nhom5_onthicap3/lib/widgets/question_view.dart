@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'package:on_thi_thpt/models/quiz_question.dart';
+import 'package:nhom5_onthicap3/models/quiz_question.dart';
 
 enum _Mark { none, correct, wrong }
 

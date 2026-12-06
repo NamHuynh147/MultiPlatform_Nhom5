@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'package:on_thi_thpt/models/quiz_subject.dart';
+import 'package:nhom5_onthicap3/models/quiz_subject.dart';
 
 /// Các môn có thể thi tốt nghiệp THPT. Toán và Ngữ văn là bắt buộc,
 /// thí sinh chọn thêm 2 môn tự chọn.

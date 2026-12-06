@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import 'package:on_thi_thpt/data/subjects_data.dart';
-import 'package:on_thi_thpt/models/quiz_subject.dart';
-import 'package:on_thi_thpt/providers/progress_provider.dart';
-import 'package:on_thi_thpt/widgets/account_button.dart';
-import 'package:on_thi_thpt/widgets/countdown_card.dart';
-import 'package:on_thi_thpt/screens/subject_screen.dart';
+import 'package:nhom5_onthicap3/data/subjects_data.dart';
+import 'package:nhom5_onthicap3/models/quiz_subject.dart';
+import 'package:nhom5_onthicap3/providers/progress_provider.dart';
+import 'package:nhom5_onthicap3/widgets/account_button.dart';
+import 'package:nhom5_onthicap3/widgets/countdown_card.dart';
+import 'package:nhom5_onthicap3/screens/subject_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
