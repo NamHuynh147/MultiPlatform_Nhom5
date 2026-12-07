@@ -17,6 +17,14 @@ class _LoginPageState extends State<LoginPage> {
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
   String? _error;
+
+  @override
+  void dispose() {
+    _emailController.dispose();
+    _passwordController.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -26,24 +34,24 @@ class _LoginPageState extends State<LoginPage> {
           children: [
             TextFormField(
               controller: _emailController,
-              decoration: InputDecoration(labelText: 'Email'),
+              decoration: const InputDecoration(labelText: 'Email'),
             ),
             TextFormField(
               controller: _passwordController,
-              decoration: InputDecoration(labelText: 'Password'),
+              obscureText: true,
+              decoration: const InputDecoration(labelText: 'Password'),
             ),
-
             Row(
               children: [
                 ElevatedButton.icon(
                   onPressed: _onCancel,
-                  label: Text('Cancel'),
-                  icon: Icon(Icons.cancel),
+                  label: const Text('Cancel'),
+                  icon: const Icon(Icons.cancel),
                 ),
                 ElevatedButton.icon(
                   onPressed: _onLogin,
-                  label: Text('Login'),
-                  icon: Icon(Icons.save),
+                  label: const Text('Login'),
+                  icon: const Icon(Icons.save),
                 ),
               ],
             ),
@@ -59,15 +67,25 @@ class _LoginPageState extends State<LoginPage> {
   }
 
   void _onLogin() async {
-    String email = _emailController.text.trim();
+    String email = _emailController.text.trim().toLowerCase();
+    String password = _passwordController.text.trim();
+    if (email.isEmpty || password.isEmpty) {
+      setState(() {
+        _error = "Please enter email and password";
+      });
+      return;
+    }
+
     User? user = await UserRepository.getByEmail(email);
     if (user == null) {
       setState(() {
         _error = "Email invalid";
       });
     } else {
-      if (BCrypt.checkpw(_passwordController.text.trim(), user.passwordHash)) {
-        _error = null;
+      if (BCrypt.checkpw(password, user.passwordHash)) {
+        setState(() {
+          _error = null;
+        });
         await SessionHelper.save(user);
         if (!mounted) return;
         showMessage(context, 'Login Success');
