@@ -5,8 +5,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 class SessionHelper {
   static Future<bool> save(User user) async {
     try {
+      if (user.id == null) return false;
       SharedPreferences shared = await SharedPreferences.getInstance();
-      await shared.setString('userId', user.id.toString());
+      await shared.setInt('userId', user.id!);
       await shared.setString('role', user.role);
       await shared.setString('email', user.email);
       return true;
@@ -16,9 +17,9 @@ class SessionHelper {
     }
   }
 
-  static Future<String?> get userId async {
+  static Future<int?> get userId async {
     SharedPreferences shared = await SharedPreferences.getInstance();
-    return shared.getString('userId');
+    return shared.getInt('userId');
   }
 
   static Future<String?> get role async {
@@ -33,6 +34,8 @@ class SessionHelper {
 
   static Future<void> delete() async {
     SharedPreferences shared = await SharedPreferences.getInstance();
-    await shared.clear();
+    await shared.remove('userId');
+    await shared.remove('role');
+    await shared.remove('email');
   }
 }

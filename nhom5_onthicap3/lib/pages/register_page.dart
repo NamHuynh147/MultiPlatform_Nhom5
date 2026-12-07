@@ -294,7 +294,7 @@ class _RegisterPageState extends State<RegisterPage> {
       );
 
       // Insert into database
-      int ret = await UserRepository().create(obj);
+      int ret = await UserRepository.create(obj);
 
       if (!mounted) return;
 

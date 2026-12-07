@@ -51,7 +51,7 @@ class AttemptRepository {
     return db.transaction((txn) async {
       final attemptRows = await txn.query(
         'test_attempts',
-        columns: ['status'],
+        columns: ['status', 'test_id'], // <-- ĐÃ SỬA: thêm 'test_id'
         where: 'id = ?',
         whereArgs: [answer.attemptId],
         limit: 1,

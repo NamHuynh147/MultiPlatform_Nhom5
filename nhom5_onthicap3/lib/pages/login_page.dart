@@ -60,7 +60,7 @@ class _LoginPageState extends State<LoginPage> {
 
   void _onLogin() async {
     String email = _emailController.text.trim();
-    User? user = await UserRepository().getByEmail(email);
+    User? user = await UserRepository.getByEmail(email);
     if (user == null) {
       setState(() {
         _error = "Email invalid";

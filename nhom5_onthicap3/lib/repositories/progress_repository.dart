@@ -1,26 +1,25 @@
 import 'package:nhom5_onthicap3/helpers/db_helper.dart';
-
-import '../models/user_topic_progress.dart';
+import 'package:nhom5_onthicap3/models/user_topic_progress.dart';
+import 'package:sqflite_common_ffi/sqflite_common_ffi.dart';
 
 class ProgressRepository {
-  ProgressRepository({DbHelper? dbHelper})
-    : _dbHelper = dbHelper ?? DbHelper.instance;
-  final DbHelper _dbHelper;
-
-  Future<UserTopicProgress?> getForTopic(int userId, int topicId) async {
-    final db = await _dbHelper.database;
-    final rows = await db.query(
+  static Future<UserTopicProgress?> getForTopic(int userId, int topicId) async {
+    Database db = await DbHelper.instance.database;
+    List<Map<String, Object?>> rows = await db.query(
       'user_topic_progress',
       where: 'user_id = ? AND topic_id = ?',
       whereArgs: [userId, topicId],
       limit: 1,
     );
-    return rows.isEmpty ? null : UserTopicProgress.fromMap(rows.first);
+    if (rows.isNotEmpty) {
+      return UserTopicProgress.fromMap(rows.first);
+    }
+    return null;
   }
 
-  Future<List<UserTopicProgress>> getForUser(int userId) async {
-    final db = await _dbHelper.database;
-    final rows = await db.query(
+  static Future<List<UserTopicProgress>> getForUser(int userId) async {
+    Database db = await DbHelper.instance.database;
+    List<Map<String, Object?>> rows = await db.query(
       'user_topic_progress',
       where: 'user_id = ?',
       whereArgs: [userId],
@@ -29,14 +28,12 @@ class ProgressRepository {
     return rows.map(UserTopicProgress.fromMap).toList();
   }
 
-  /// Call once for each graded response. Avoid calling it again for the same
-  /// response, otherwise the counters will be incremented twice.
-  Future<void> recordAnswerResult({
+  static Future<void> recordAnswerResult({
     required int userId,
     required int topicId,
     required bool isCorrect,
   }) async {
-    final db = await _dbHelper.database;
+    Database db = await DbHelper.instance.database;
     await db.transaction((txn) async {
       final changed = await txn.rawUpdate(
         'UPDATE user_topic_progress '
