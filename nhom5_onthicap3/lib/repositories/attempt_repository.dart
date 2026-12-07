@@ -1,17 +1,16 @@
 import 'package:nhom5_onthicap3/helpers/db_helper.dart';
-
-import '../models/attempt_answer.dart';
-import '../models/test_attempt.dart';
+import 'package:nhom5_onthicap3/models/attempt_answer.dart';
+import 'package:nhom5_onthicap3/models/test_attempt.dart';
+import 'package:sqflite_common_ffi/sqflite_common_ffi.dart';
 
 class AttemptRepository {
-  AttemptRepository({DbHelper? dbHelper})
-    : _dbHelper = dbHelper ?? DbHelper.instance;
-  final DbHelper _dbHelper;
-
   /// Starts a new attempt and calculates the maximum possible score.
-  Future<int> startAttempt({required int userId, required int examId}) async {
-    final db = await _dbHelper.database;
-    return db.transaction((txn) async {
+  static Future<int> startAttempt({
+    required int userId,
+    required int examId,
+  }) async {
+    Database db = await DbHelper.instance.database;
+    return await db.transaction((txn) async {
       final examRows = await txn.query(
         'tests',
         where: 'id = ?',
@@ -46,12 +45,12 @@ class AttemptRepository {
   }
 
   /// Saves or replaces a student's response to one question in an active attempt.
-  Future<int> saveAnswer(AttemptAnswer answer) async {
-    final db = await _dbHelper.database;
-    return db.transaction((txn) async {
+  static Future<int> saveAnswer(AttemptAnswer answer) async {
+    Database db = await DbHelper.instance.database;
+    return await db.transaction((txn) async {
       final attemptRows = await txn.query(
         'test_attempts',
-        columns: ['status', 'test_id'], // <-- ĐÃ SỬA: thêm 'test_id'
+        columns: ['status', 'test_id'],
         where: 'id = ?',
         whereArgs: [answer.attemptId],
         limit: 1,
@@ -120,8 +119,8 @@ class AttemptRepository {
     });
   }
 
-  Future<TestAttempt?> getAttemptById(int id) async {
-    final db = await _dbHelper.database;
+  static Future<TestAttempt?> getAttemptById(int id) async {
+    Database db = await DbHelper.instance.database;
     final rows = await db.query(
       'test_attempts',
       where: 'id = ?',
@@ -131,8 +130,11 @@ class AttemptRepository {
     return rows.isEmpty ? null : TestAttempt.fromMap(rows.first);
   }
 
-  Future<List<TestAttempt>> getUserAttempts(int userId, {int? examId}) async {
-    final db = await _dbHelper.database;
+  static Future<List<TestAttempt>> getUserAttempts(
+    int userId, {
+    int? examId,
+  }) async {
+    Database db = await DbHelper.instance.database;
     final rows = await db.query(
       'test_attempts',
       where: examId == null ? 'user_id = ?' : 'user_id = ? AND test_id = ?',
@@ -142,8 +144,8 @@ class AttemptRepository {
     return rows.map(TestAttempt.fromMap).toList();
   }
 
-  Future<List<AttemptAnswer>> getAnswers(int attemptId) async {
-    final db = await _dbHelper.database;
+  static Future<List<AttemptAnswer>> getAnswers(int attemptId) async {
+    Database db = await DbHelper.instance.database;
     final rows = await db.query(
       'attempt_answers',
       where: 'attempt_id = ?',
@@ -174,11 +176,11 @@ class AttemptRepository {
   /// Grades the current attempt using the answer key stored in the question bank.
   /// Single/multiple choice and true/false are all-or-nothing; short answers
   /// are compared case-insensitively after trimming whitespace.
-  Future<TestAttempt> submitAndGrade(
+  static Future<TestAttempt> submitAndGrade(
     int attemptId, {
     int? timeSpentSeconds,
   }) async {
-    final db = await _dbHelper.database;
+    Database db = await DbHelper.instance.database;
     await db.transaction((txn) async {
       final attemptRows = await txn.query(
         'test_attempts',

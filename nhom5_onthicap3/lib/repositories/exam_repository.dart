@@ -1,18 +1,14 @@
 import 'package:nhom5_onthicap3/helpers/db_helper.dart';
-
-import '../models/exam.dart';
-import '../models/test_question.dart';
-import '../models/test_section.dart';
+import 'package:nhom5_onthicap3/models/exam.dart';
+import 'package:nhom5_onthicap3/models/test_question.dart';
+import 'package:nhom5_onthicap3/models/test_section.dart';
+import 'package:sqflite_common_ffi/sqflite_common_ffi.dart';
 
 class ExamRepository {
-  ExamRepository({DbHelper? dbHelper})
-    : _dbHelper = dbHelper ?? DbHelper.instance;
-  final DbHelper _dbHelper;
-
   /// Creates an exam together with all of its sections and question links.
-  Future<int> create(Exam exam) async {
-    final db = await _dbHelper.database;
-    return db.transaction((txn) async {
+  static Future<int> create(Exam exam) async {
+    Database db = await DbHelper.instance.database;
+    return await db.transaction((txn) async {
       final values = exam.toMap()..remove('id');
       final examId = await txn.insert('tests', values);
       for (final section in exam.sections) {
@@ -31,8 +27,8 @@ class ExamRepository {
     });
   }
 
-  Future<Exam?> getById(int id, {bool includeSections = true}) async {
-    final db = await _dbHelper.database;
+  static Future<Exam?> getById(int id, {bool includeSections = true}) async {
+    Database db = await DbHelper.instance.database;
     final rows = await db.query(
       'tests',
       where: 'id = ?',
@@ -86,12 +82,12 @@ class ExamRepository {
     return exam;
   }
 
-  Future<List<Exam>> getAll({
+  static Future<List<Exam>> getAll({
     int? subjectId,
     String? testType,
     bool publishedOnly = false,
   }) async {
-    final db = await _dbHelper.database;
+    Database db = await DbHelper.instance.database;
     final conditions = <String>[];
     final args = <Object?>[];
     if (subjectId != null) {
@@ -112,18 +108,23 @@ class ExamRepository {
     return rows.map(Exam.fromMap).toList();
   }
 
-  Future<int> update(Exam exam) async {
+  static Future<int> update(Exam exam) async {
     if (exam.id == null) throw ArgumentError('Exam.id is required for update.');
-    final db = await _dbHelper.database;
+    Database db = await DbHelper.instance.database;
     final values = exam.toMap()
       ..remove('id')
       ..remove('created_at');
-    return db.update('tests', values, where: 'id = ?', whereArgs: [exam.id]);
+    return await db.update(
+      'tests',
+      values,
+      where: 'id = ?',
+      whereArgs: [exam.id],
+    );
   }
 
-  Future<int> setPublished(int examId, bool published) async {
-    final db = await _dbHelper.database;
-    return db.update(
+  static Future<int> setPublished(int examId, bool published) async {
+    Database db = await DbHelper.instance.database;
+    return await db.update(
       'tests',
       {'is_published': published ? 1 : 0},
       where: 'id = ?',
@@ -131,21 +132,21 @@ class ExamRepository {
     );
   }
 
-  Future<int> addSection(TestSection section) async {
-    final db = await _dbHelper.database;
+  static Future<int> addSection(TestSection section) async {
+    Database db = await DbHelper.instance.database;
     final values = section.toMap()..remove('id');
-    return db.insert('test_sections', values);
+    return await db.insert('test_sections', values);
   }
 
-  Future<int> addQuestionToSection(TestQuestion question) async {
-    final db = await _dbHelper.database;
+  static Future<int> addQuestionToSection(TestQuestion question) async {
+    Database db = await DbHelper.instance.database;
     final values = question.toMap()..remove('id');
-    return db.insert('test_questions', values);
+    return await db.insert('test_questions', values);
   }
 
-  Future<int> removeQuestionFromSection(int testQuestionId) async {
-    final db = await _dbHelper.database;
-    return db.delete(
+  static Future<int> removeQuestionFromSection(int testQuestionId) async {
+    Database db = await DbHelper.instance.database;
+    return await db.delete(
       'test_questions',
       where: 'id = ?',
       whereArgs: [testQuestionId],

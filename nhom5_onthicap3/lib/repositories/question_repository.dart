@@ -1,17 +1,13 @@
 import 'package:nhom5_onthicap3/helpers/db_helper.dart';
-
-import '../models/question.dart';
-import '../models/question_option.dart';
+import 'package:nhom5_onthicap3/models/question.dart';
+import 'package:nhom5_onthicap3/models/question_option.dart';
+import 'package:sqflite_common_ffi/sqflite_common_ffi.dart';
 
 class QuestionRepository {
-  QuestionRepository({DbHelper? dbHelper})
-    : _dbHelper = dbHelper ?? DbHelper.instance;
-  final DbHelper _dbHelper;
-
   /// Inserts a question and its options/accepted text answers in one transaction.
-  Future<int> create(Question question) async {
-    final db = await _dbHelper.database;
-    return db.transaction((txn) async {
+  static Future<int> create(Question question) async {
+    Database db = await DbHelper.instance.database;
+    return await db.transaction((txn) async {
       final values = question.toMap()..remove('id');
       final questionId = await txn.insert('questions', values);
       for (final option in question.options) {
@@ -30,8 +26,11 @@ class QuestionRepository {
     });
   }
 
-  Future<Question?> getById(int id, {bool includeArchived = true}) async {
-    final db = await _dbHelper.database;
+  static Future<Question?> getById(
+    int id, {
+    bool includeArchived = true,
+  }) async {
+    Database db = await DbHelper.instance.database;
     final rows = await db.query(
       'questions',
       where: includeArchived ? 'id = ?' : "id = ? AND status = 'published'",
@@ -61,7 +60,7 @@ class QuestionRepository {
     );
   }
 
-  Future<List<Question>> getQuestions({
+  static Future<List<Question>> getQuestions({
     int? subjectId,
     int? topicId,
     String? difficulty,
@@ -69,7 +68,7 @@ class QuestionRepository {
     int limit = 50,
     int offset = 0,
   }) async {
-    final db = await _dbHelper.database;
+    Database db = await DbHelper.instance.database;
     final conditions = <String>[];
     final args = <Object?>[];
     if (subjectId != null) {
@@ -102,15 +101,16 @@ class QuestionRepository {
   /// Updates the question's columns only. Options and accepted answers are
   /// deliberately managed separately to avoid deleting option IDs used by
   /// historical attempt records.
-  Future<int> update(Question question) async {
-    if (question.id == null)
+  static Future<int> update(Question question) async {
+    if (question.id == null) {
       throw ArgumentError('Question.id is required for update.');
-    final db = await _dbHelper.database;
+    }
+    Database db = await DbHelper.instance.database;
     final values = question.toMap()
       ..remove('id')
       ..remove('created_at');
     values['updated_at'] = DateTime.now().toIso8601String();
-    return db.update(
+    return await db.update(
       'questions',
       values,
       where: 'id = ?',
@@ -118,10 +118,11 @@ class QuestionRepository {
     );
   }
 
-  Future<int> publish(int questionId) async {
+  static Future<int> publish(int questionId) async {
     final question = await getById(questionId);
-    if (question == null)
+    if (question == null) {
       throw StateError('Question $questionId does not exist.');
+    }
     final correctCount = question.options
         .where((option) => option.isCorrect)
         .length;
@@ -161,12 +162,15 @@ class QuestionRepository {
     return _setStatus(questionId, 'published');
   }
 
-  Future<int> archive(int questionId) => _setStatus(questionId, 'archived');
-  Future<int> saveAsDraft(int questionId) => _setStatus(questionId, 'draft');
+  static Future<int> archive(int questionId) =>
+      _setStatus(questionId, 'archived');
 
-  Future<int> _setStatus(int id, String status) async {
-    final db = await _dbHelper.database;
-    return db.update(
+  static Future<int> saveAsDraft(int questionId) =>
+      _setStatus(questionId, 'draft');
+
+  static Future<int> _setStatus(int id, String status) async {
+    Database db = await DbHelper.instance.database;
+    return await db.update(
       'questions',
       {'status': status, 'updated_at': DateTime.now().toIso8601String()},
       where: 'id = ?',
@@ -174,20 +178,21 @@ class QuestionRepository {
     );
   }
 
-  Future<int> addOption(QuestionOption option) async {
-    final db = await _dbHelper.database;
+  static Future<int> addOption(QuestionOption option) async {
+    Database db = await DbHelper.instance.database;
     final values = option.toMap()..remove('id');
-    return db.insert('question_options', values);
+    return await db.insert('question_options', values);
   }
 
-  Future<int> updateOption(QuestionOption option) async {
-    if (option.id == null)
+  static Future<int> updateOption(QuestionOption option) async {
+    if (option.id == null) {
       throw ArgumentError('Option.id is required for update.');
-    final db = await _dbHelper.database;
+    }
+    Database db = await DbHelper.instance.database;
     final values = option.toMap()
       ..remove('id')
       ..remove('question_id');
-    return db.update(
+    return await db.update(
       'question_options',
       values,
       where: 'id = ? AND question_id = ?',
@@ -195,8 +200,11 @@ class QuestionRepository {
     );
   }
 
-  Future<int> deleteOption(int optionId, {required int questionId}) async {
-    final db = await _dbHelper.database;
+  static Future<int> deleteOption(
+    int optionId, {
+    required int questionId,
+  }) async {
+    Database db = await DbHelper.instance.database;
     final usedRows = await db.query(
       'attempt_selected_options',
       columns: ['option_id'],
@@ -209,24 +217,27 @@ class QuestionRepository {
         'This option is referenced by an attempt and cannot be deleted.',
       );
     }
-    return db.delete(
+    return await db.delete(
       'question_options',
       where: 'id = ? AND question_id = ?',
       whereArgs: [optionId, questionId],
     );
   }
 
-  Future<int> addAcceptedAnswer(int questionId, String acceptedAnswer) async {
-    final db = await _dbHelper.database;
-    return db.insert('question_text_answers', {
+  static Future<int> addAcceptedAnswer(
+    int questionId,
+    String acceptedAnswer,
+  ) async {
+    Database db = await DbHelper.instance.database;
+    return await db.insert('question_text_answers', {
       'question_id': questionId,
       'accepted_answer': acceptedAnswer,
     });
   }
 
-  Future<int> deleteAcceptedAnswer(int answerId) async {
-    final db = await _dbHelper.database;
-    return db.delete(
+  static Future<int> deleteAcceptedAnswer(int answerId) async {
+    Database db = await DbHelper.instance.database;
+    return await db.delete(
       'question_text_answers',
       where: 'id = ?',
       whereArgs: [answerId],
