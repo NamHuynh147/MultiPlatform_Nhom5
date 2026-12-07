@@ -1,22 +1,17 @@
 import 'package:nhom5_onthicap3/helpers/db_helper.dart';
+import 'package:nhom5_onthicap3/models/subject.dart';
+import 'package:nhom5_onthicap3/models/topic.dart';
 import 'package:sqflite_common_ffi/sqflite_common_ffi.dart';
 
-import '../models/subject.dart';
-import '../models/topic.dart';
-
 class SubjectRepository {
-  SubjectRepository({DbHelper? dbHelper})
-    : _dbHelper = dbHelper ?? DbHelper.instance;
-  final DbHelper _dbHelper;
-
-  Future<int> create(Subject subject) async {
-    final db = await _dbHelper.database;
+  static Future<int> create(Subject subject) async {
+    Database db = await DbHelper.instance.database;
     final values = subject.toMap()..remove('id');
-    return db.insert('subjects', values);
+    return await db.insert('subjects', values);
   }
 
-  Future<Subject?> getById(int id) async {
-    final db = await _dbHelper.database;
+  static Future<Subject?> getById(int id) async {
+    Database db = await DbHelper.instance.database;
     final rows = await db.query(
       'subjects',
       where: 'id = ?',
@@ -26,18 +21,19 @@ class SubjectRepository {
     return rows.isEmpty ? null : Subject.fromMap(rows.first);
   }
 
-  Future<List<Subject>> getAll() async {
-    final db = await _dbHelper.database;
+  static Future<List<Subject>> getAll() async {
+    Database db = await DbHelper.instance.database;
     final rows = await db.query('subjects', orderBy: 'name COLLATE NOCASE');
     return rows.map(Subject.fromMap).toList();
   }
 
-  Future<int> update(Subject subject) async {
-    if (subject.id == null)
+  static Future<int> update(Subject subject) async {
+    if (subject.id == null) {
       throw ArgumentError('Subject.id is required for update.');
-    final db = await _dbHelper.database;
+    }
+    Database db = await DbHelper.instance.database;
     final values = subject.toMap()..remove('id');
-    return db.update(
+    return await db.update(
       'subjects',
       values,
       where: 'id = ?',
@@ -45,19 +41,22 @@ class SubjectRepository {
     );
   }
 
-  Future<int> delete(int id) async {
-    final db = await _dbHelper.database;
-    return db.delete('subjects', where: 'id = ?', whereArgs: [id]);
+  static Future<int> delete(int id) async {
+    Database db = await DbHelper.instance.database;
+    return await db.delete('subjects', where: 'id = ?', whereArgs: [id]);
   }
 
-  Future<int> createTopic(Topic topic) async {
-    final db = await _dbHelper.database;
+  static Future<int> createTopic(Topic topic) async {
+    Database db = await DbHelper.instance.database;
     final values = topic.toMap()..remove('id');
-    return db.insert('topics', values);
+    return await db.insert('topics', values);
   }
 
-  Future<List<Topic>> getTopics(int subjectId, {int? parentTopicId}) async {
-    final db = await _dbHelper.database;
+  static Future<List<Topic>> getTopics(
+    int subjectId, {
+    int? parentTopicId,
+  }) async {
+    Database db = await DbHelper.instance.database;
     final rows = await db.query(
       'topics',
       where: parentTopicId == null
@@ -71,8 +70,8 @@ class SubjectRepository {
     return rows.map(Topic.fromMap).toList();
   }
 
-  Future<List<Topic>> getAllTopics(int subjectId) async {
-    final db = await _dbHelper.database;
+  static Future<List<Topic>> getAllTopics(int subjectId) async {
+    Database db = await DbHelper.instance.database;
     final rows = await db.query(
       'topics',
       where: 'subject_id = ?',
@@ -82,16 +81,22 @@ class SubjectRepository {
     return rows.map(Topic.fromMap).toList();
   }
 
-  Future<int> updateTopic(Topic topic) async {
-    if (topic.id == null)
+  static Future<int> updateTopic(Topic topic) async {
+    if (topic.id == null) {
       throw ArgumentError('Topic.id is required for update.');
-    final db = await _dbHelper.database;
+    }
+    Database db = await DbHelper.instance.database;
     final values = topic.toMap()..remove('id');
-    return db.update('topics', values, where: 'id = ?', whereArgs: [topic.id]);
+    return await db.update(
+      'topics',
+      values,
+      where: 'id = ?',
+      whereArgs: [topic.id],
+    );
   }
 
-  Future<int> deleteTopic(int id) async {
-    final db = await _dbHelper.database;
-    return db.delete('topics', where: 'id = ?', whereArgs: [id]);
+  static Future<int> deleteTopic(int id) async {
+    Database db = await DbHelper.instance.database;
+    return await db.delete('topics', where: 'id = ?', whereArgs: [id]);
   }
 }
