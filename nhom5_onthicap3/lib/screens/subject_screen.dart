@@ -79,7 +79,7 @@ class SubjectScreen extends StatelessWidget {
                           avg == null
                               ? 'Bạn chưa làm bài nào của môn này.'
                               : 'Điểm trung bình: ${avg.round()}% '
-                                  '(${p.resultsFor(subject.id).length} lượt làm bài)',
+                                    '(${p.resultsFor(subject.id).length} lượt làm bài)',
                           style: textTheme.bodySmall,
                         ),
                       ],
@@ -102,8 +102,9 @@ class SubjectScreen extends StatelessWidget {
             onTap: all.isEmpty
                 ? null
                 : () {
-                    final list =
-                        _shuffled(all).take(_examQuestionCount).toList();
+                    final list = _shuffled(all)
+                        .take(_examQuestionCount)
+                        .toList();
                     final minutes = max(5, (list.length * 1.5).ceil());
                     _openQuiz(
                       context,
@@ -121,10 +122,10 @@ class SubjectScreen extends StatelessWidget {
             onTap: all.isEmpty
                 ? null
                 : () => _openQuiz(
-                      context,
-                      questions: _shuffled(all),
-                      mode: kModePractice,
-                    ),
+                    context,
+                    questions: _shuffled(all),
+                    mode: kModePractice,
+                  ),
           ),
           _ActionTile(
             icon: Icons.replay_circle_filled_outlined,
@@ -136,11 +137,11 @@ class SubjectScreen extends StatelessWidget {
             onTap: wrong.isEmpty
                 ? null
                 : () => _openQuiz(
-                      context,
-                      questions: _shuffled(wrong),
-                      mode: kModePractice,
-                      topic: 'Ôn câu sai',
-                    ),
+                    context,
+                    questions: _shuffled(wrong),
+                    mode: kModePractice,
+                    topic: 'Ôn câu sai',
+                  ),
           ),
           _ActionTile(
             icon: Icons.style_outlined,
@@ -152,33 +153,36 @@ class SubjectScreen extends StatelessWidget {
             onTap: cards.isEmpty
                 ? null
                 : () => Navigator.of(context).push(
-                      MaterialPageRoute<void>(
-                        builder: (_) => FlashcardScreen(subject: subject),
-                      ),
+                    MaterialPageRoute<void>(
+                      builder: (_) => FlashcardScreen(subject: subject),
                     ),
+                  ),
           ),
           const SizedBox(height: 16),
           Text('Luyện theo chuyên đề', style: textTheme.titleMedium),
           const SizedBox(height: 8),
           for (final topic in subject.topics)
-            Builder(builder: (context) {
-              final list = questionsFor(subject.id, topic: topic);
-              return _ActionTile(
-                icon: Icons.bookmark_outline,
-                color: subject.color,
-                title: topic,
-                subtitle:
-                    list.isEmpty ? 'Sắp có câu hỏi' : '${list.length} câu hỏi',
-                onTap: list.isEmpty
-                    ? null
-                    : () => _openQuiz(
+            Builder(
+              builder: (context) {
+                final list = questionsFor(subject.id, topic: topic.name);
+                return _ActionTile(
+                  icon: topic.icon ?? Icons.bookmark,
+                  color: subject.color,
+                  title: topic.name,
+                  subtitle: list.isEmpty
+                      ? 'Sắp có câu hỏi'
+                      : '${list.length} câu hỏi',
+                  onTap: list.isEmpty
+                      ? null
+                      : () => _openQuiz(
                           context,
                           questions: _shuffled(list),
                           mode: kModePractice,
-                          topic: topic,
+                          topic: topic.name,
                         ),
-              );
-            }),
+                );
+              },
+            ),
         ],
       ),
     );

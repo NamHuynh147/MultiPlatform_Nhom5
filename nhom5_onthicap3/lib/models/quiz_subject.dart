@@ -1,5 +1,13 @@
 import 'package:flutter/material.dart';
 
+/// Một chuyên đề luyện tập của môn học.
+class QuizTopic {
+  final String name;
+  final IconData? icon;
+
+  QuizTopic({required this.name, this.icon});
+}
+
 /// Một môn thi tốt nghiệp THPT.
 class QuizSubject {
   const QuizSubject({
@@ -17,8 +25,8 @@ class QuizSubject {
   final IconData icon;
   final Color color;
 
-  /// Danh sách chuyên đề. Tên chuyên đề phải khớp với trường `topic` của câu hỏi.
-  final List<String> topics;
+  /// Tên chuyên đề phải khớp với trường `topic` của câu hỏi.
+  final List<QuizTopic> topics;
 
   /// Môn bắt buộc (Toán, Ngữ văn).
   final bool compulsory;

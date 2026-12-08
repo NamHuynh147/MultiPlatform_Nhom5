@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:nhom5_onthicap3/screens/home_screen.dart';
+import 'package:nhom5_onthicap3/screens/book.dart';
 import 'package:nhom5_onthicap3/screens/stats_screen.dart';
 
 /// Khung chính với thanh điều hướng dưới: Trang chủ / Tiến độ.
@@ -19,7 +20,7 @@ class _HomeShellState extends State<HomeShell> {
     return Scaffold(
       body: IndexedStack(
         index: _tab,
-        children: const [HomeScreen(), StatsScreen()],
+        children: const [HomeScreen(), BookScreen(), StatsScreen()],
       ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _tab,
@@ -29,6 +30,11 @@ class _HomeShellState extends State<HomeShell> {
             icon: Icon(Icons.home_outlined),
             selectedIcon: Icon(Icons.home),
             label: 'Trang chủ',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.book),
+            selectedIcon: Icon(Icons.book),
+            label: 'Sách giáo khoa',
           ),
           NavigationDestination(
             icon: Icon(Icons.insights_outlined),
