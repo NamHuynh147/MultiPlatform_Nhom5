@@ -25,20 +25,20 @@ class QuizResult {
   double get percent => total == 0 ? 0 : score / total * 100;
 
   Map<String, dynamic> toJson() => {
-        'subjectId': subjectId,
-        'mode': mode,
-        'topic': topic,
-        'date': date.toIso8601String(),
-        'score': score,
-        'total': total,
-      };
+    'subjectId': subjectId,
+    'mode': mode,
+    'topic': topic,
+    'date': date.toIso8601String(),
+    'score': score,
+    'total': total,
+  };
 
   factory QuizResult.fromJson(Map<String, dynamic> json) => QuizResult(
-        subjectId: json['subjectId'] as String,
-        mode: json['mode'] as String,
-        topic: json['topic'] as String?,
-        date: DateTime.parse(json['date'] as String),
-        score: (json['score'] as num).toDouble(),
-        total: json['total'] as int,
-      );
+    subjectId: json['subjectId'] as String,
+    mode: json['mode'] as String,
+    topic: json['topic'] as String?,
+    date: DateTime.parse(json['date'] as String),
+    score: (json['score'] as num).toDouble(),
+    total: json['total'] as int,
+  );
 }

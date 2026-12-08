@@ -33,30 +33,30 @@ class Question {
   });
 
   factory Question.fromMap(Map<String, dynamic> map) => Question(
-        id: map['id'] as int?,
-        subjectId: map['subject_id'] as int,
-        topicId: map['topic_id'] as int?,
-        questionType: map['question_type'] as String,
-        content: map['content'] as String,
-        explanation: map['explanation'] as String?,
-        difficulty: map['difficulty'] as String? ?? 'medium',
-        status: map['status'] as String? ?? 'draft',
-        createdBy: map['created_by'] as int?,
-        createdAt: map['created_at'] as String?,
-        updatedAt: map['updated_at'] as String?,
-      );
+    id: map['id'] as int?,
+    subjectId: map['subject_id'] as int,
+    topicId: map['topic_id'] as int?,
+    questionType: map['question_type'] as String,
+    content: map['content'] as String,
+    explanation: map['explanation'] as String?,
+    difficulty: map['difficulty'] as String? ?? 'medium',
+    status: map['status'] as String? ?? 'draft',
+    createdBy: map['created_by'] as int?,
+    createdAt: map['created_at'] as String?,
+    updatedAt: map['updated_at'] as String?,
+  );
 
   Map<String, dynamic> toMap() => {
-        if (id != null) 'id': id,
-        'subject_id': subjectId,
-        'topic_id': topicId,
-        'question_type': questionType,
-        'content': content,
-        'explanation': explanation,
-        'difficulty': difficulty,
-        'status': status,
-        'created_by': createdBy,
-        if (createdAt != null) 'created_at': createdAt,
-        if (updatedAt != null) 'updated_at': updatedAt,
-      };
+    if (id != null) 'id': id,
+    'subject_id': subjectId,
+    'topic_id': topicId,
+    'question_type': questionType,
+    'content': content,
+    'explanation': explanation,
+    'difficulty': difficulty,
+    'status': status,
+    'created_by': createdBy,
+    if (createdAt != null) 'created_at': createdAt,
+    if (updatedAt != null) 'updated_at': updatedAt,
+  };
 }

@@ -16,20 +16,20 @@ class Topic {
   });
 
   factory Topic.fromMap(Map<String, dynamic> map) => Topic(
-        id: map['id'] as int?,
-        subjectId: map['subject_id'] as int,
-        parentTopicId: map['parent_topic_id'] as int?,
-        name: map['name'] as String,
-        description: map['description'] as String?,
-        sortOrder: map['sort_order'] as int? ?? 0,
-      );
+    id: map['id'] as int?,
+    subjectId: map['subject_id'] as int,
+    parentTopicId: map['parent_topic_id'] as int?,
+    name: map['name'] as String,
+    description: map['description'] as String?,
+    sortOrder: map['sort_order'] as int? ?? 0,
+  );
 
   Map<String, dynamic> toMap() => {
-        if (id != null) 'id': id,
-        'subject_id': subjectId,
-        'parent_topic_id': parentTopicId,
-        'name': name,
-        'description': description,
-        'sort_order': sortOrder,
-      };
+    if (id != null) 'id': id,
+    'subject_id': subjectId,
+    'parent_topic_id': parentTopicId,
+    'name': name,
+    'description': description,
+    'sort_order': sortOrder,
+  };
 }

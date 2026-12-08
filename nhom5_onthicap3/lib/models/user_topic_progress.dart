@@ -13,9 +13,11 @@ class UserTopicProgress {
     this.updatedAt,
   });
 
-  double get accuracy => totalAnswered == 0 ? 0 : correctAnswered / totalAnswered;
+  double get accuracy =>
+      totalAnswered == 0 ? 0 : correctAnswered / totalAnswered;
 
-  factory UserTopicProgress.fromMap(Map<String, dynamic> map) => UserTopicProgress(
+  factory UserTopicProgress.fromMap(Map<String, dynamic> map) =>
+      UserTopicProgress(
         userId: map['user_id'] as int,
         topicId: map['topic_id'] as int,
         totalAnswered: map['total_answered'] as int? ?? 0,
@@ -24,10 +26,10 @@ class UserTopicProgress {
       );
 
   Map<String, dynamic> toMap() => {
-        'user_id': userId,
-        'topic_id': topicId,
-        'total_answered': totalAnswered,
-        'correct_answered': correctAnswered,
-        if (updatedAt != null) 'updated_at': updatedAt,
-      };
+    'user_id': userId,
+    'topic_id': topicId,
+    'total_answered': totalAnswered,
+    'correct_answered': correctAnswered,
+    if (updatedAt != null) 'updated_at': updatedAt,
+  };
 }

@@ -32,10 +32,10 @@ class QuizQuestion {
     required this.options,
     required int correct,
     required this.explanation,
-  })  : type = QuestionType.multipleChoice,
-        correctIndex = correct,
-        correctTf = const [],
-        correctText = null;
+  }) : type = QuestionType.multipleChoice,
+       correctIndex = correct,
+       correctTf = const [],
+       correctText = null;
 
   /// Câu đúng/sai gồm 4 ý trong [options]; [correctTf] là đáp án của từng ý.
   const QuizQuestion.tf({
@@ -46,9 +46,9 @@ class QuizQuestion {
     required this.options,
     required this.correctTf,
     required this.explanation,
-  })  : type = QuestionType.trueFalse,
-        correctIndex = null,
-        correctText = null;
+  }) : type = QuestionType.trueFalse,
+       correctIndex = null,
+       correctText = null;
 
   /// Câu trả lời ngắn.
   const QuizQuestion.sa({
@@ -58,11 +58,11 @@ class QuizQuestion {
     required this.text,
     required String answer,
     required this.explanation,
-  })  : type = QuestionType.shortAnswer,
-        options = const [],
-        correctIndex = null,
-        correctTf = const [],
-        correctText = answer;
+  }) : type = QuestionType.shortAnswer,
+       options = const [],
+       correctIndex = null,
+       correctTf = const [],
+       correctText = answer;
 
   /// Quy ước: '<mã môn>-q<số>', ví dụ 'toan-q1'.
   final String id;

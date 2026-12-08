@@ -18,18 +18,18 @@ class TestSection {
   });
 
   factory TestSection.fromMap(Map<String, dynamic> map) => TestSection(
-        id: map['id'] as int?,
-        testId: map['test_id'] as int,
-        title: map['title'] as String,
-        sectionOrder: map['section_order'] as int,
-        instructions: map['instructions'] as String?,
-      );
+    id: map['id'] as int?,
+    testId: map['test_id'] as int,
+    title: map['title'] as String,
+    sectionOrder: map['section_order'] as int,
+    instructions: map['instructions'] as String?,
+  );
 
   Map<String, dynamic> toMap() => {
-        if (id != null) 'id': id,
-        'test_id': testId,
-        'title': title,
-        'section_order': sectionOrder,
-        'instructions': instructions,
-      };
+    if (id != null) 'id': id,
+    'test_id': testId,
+    'title': title,
+    'section_order': sectionOrder,
+    'instructions': instructions,
+  };
 }
