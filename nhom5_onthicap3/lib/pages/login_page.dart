@@ -88,7 +88,11 @@ class _LoginPageState extends State<LoginPage> {
         });
         await SessionHelper.save(user);
         if (!mounted) return;
-        showMessage(context, 'Login Success');
+        showMessage(
+          context,
+          'Đăng nhập thành công',
+          color: const Color.fromARGB(255, 16, 187, 22),
+        );
         Navigator.pop(context, true);
       } else {
         setState(() {

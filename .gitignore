@@ -10,6 +10,7 @@
 **/.flutter-plugins-dependencies
 **/flutter/ephemeral/
 
+/nhom5_onthicap3/assets/sgk/*.pdf
 # IDE
 .idea/
 .vscode/

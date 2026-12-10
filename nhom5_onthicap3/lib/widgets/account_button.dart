@@ -30,36 +30,70 @@ class _AccountButtonState extends State<AccountButton> {
 
   Future<void> _open(String route) async {
     await Navigator.pushNamed(context, route);
-    _load();
+    await _load();
+  }
+
+  Future<void> _runFromPopup(
+    BuildContext popupContext,
+    Future<void> Function() action,
+  ) async {
+    Navigator.pop(popupContext);
+    await action();
   }
 
   Future<void> _logout() async {
     await SessionHelper.delete();
     if (!mounted) return;
+    await _load();
+    if (!mounted) return;
     showMessage(context, 'Đã đăng xuất');
-    _load();
   }
 
   @override
   Widget build(BuildContext context) {
     return PopupMenuButton<String>(
       tooltip: 'Tài khoản',
-      icon: Icon(_email == null ? Icons.account_circle_outlined : Icons.account_circle),
-      onSelected: (v) {
-        if (v == 'logout') {
-          _logout();
-        } else {
-          _open(v);
-        }
-      },
-      itemBuilder: (context) => _email == null
-          ? const [
-              PopupMenuItem(value: '/login', child: Text('Đăng nhập')),
-              PopupMenuItem(value: '/register', child: Text('Đăng ký')),
+      icon: Icon(
+        _email == null ? Icons.account_circle_outlined : Icons.account_circle,
+      ),
+      itemBuilder: (popupContext) => _email == null
+          ? [
+              PopupMenuItem<String>(
+                enabled: false,
+                child: ElevatedButton.icon(
+                  onPressed: () => _runFromPopup(
+                    popupContext,
+                    () => _open('/login'),
+                  ),
+                  label: const Text('Đăng nhập'),
+                  icon: const Icon(Icons.login),
+                ),
+              ),
+              PopupMenuItem<String>(
+                enabled: false,
+                child: ElevatedButton.icon(
+                  onPressed: () => _runFromPopup(
+                    popupContext,
+                    () => _open('/register'),
+                  ),
+                  label: const Text('Đăng ký'),
+                  icon: const Icon(Icons.person_add),
+                ),
+              ),
             ]
           : [
-              PopupMenuItem(enabled: false, child: Text(_email!)),
-              const PopupMenuItem(value: 'logout', child: Text('Đăng xuất')),
+              PopupMenuItem<String>(
+                enabled: false,
+                child: Text(_email!),
+              ),
+              PopupMenuItem<String>(
+                enabled: false,
+                child: ElevatedButton.icon(
+                  onPressed: () => _runFromPopup(popupContext, _logout),
+                  label: const Text('Đăng xuất'),
+                  icon: const Icon(Icons.logout),
+                ),
+              ),
             ],
     );
   }
