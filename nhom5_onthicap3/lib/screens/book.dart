@@ -237,9 +237,7 @@ class _BookScreenState extends State<BookScreen> {
                                           .titleMedium,
                                     ),
                                   ),
-                                  Radio<int>(
-                                    value: i,
-                                  ),
+                                  Radio<int>(value: i),
                                 ],
                               ),
                             ),
@@ -259,11 +257,20 @@ class _BookScreenState extends State<BookScreen> {
       endDrawer: Drawer(
         child: Column(
           children: [
-            ElevatedButton.icon(
-              onPressed: _onReturnToBookSelection,
-              label: const Text('Chọn sách'),
-              icon: const Icon(Icons.arrow_back),
-            ),
+            if (_isViewing && selectedBook != null) ...[
+              ElevatedButton.icon(
+                onPressed: _onReturnToBookSelection,
+                label: const Text('Chọn sách khác'),
+                icon: const Icon(Icons.arrow_back),
+              ),
+            ] else ...[
+              ElevatedButton.icon(
+                onPressed: _selectedIndex == null ? null : _onView,
+                icon: const Icon(Icons.menu_book),
+                label: const Text('Xem sách đang chọn'),
+              ),
+            ],
+
             if (_isViewing && selectedBook != null)
               Expanded(
                 child: PdfDocumentViewBuilder.asset(
@@ -340,11 +347,7 @@ class _BookCoverState extends State<_BookCover> {
         if (document == null) {
           return const Center(child: CircularProgressIndicator());
         }
-        return PdfPageView(
-          document: document,
-          pageNumber: 1,
-          maximumDpi: 120,
-        );
+        return PdfPageView(document: document, pageNumber: 1, maximumDpi: 120);
       },
     );
   }
