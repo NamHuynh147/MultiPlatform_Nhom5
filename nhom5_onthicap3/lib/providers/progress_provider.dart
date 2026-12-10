@@ -169,10 +169,10 @@ class ProgressProvider extends ChangeNotifier {
     if (exam != null) {
       _examDate = DateTime.tryParse(exam) ?? kDefaultExamDate;
     }
-    _electives =
-        (_prefs.getStringList(_kElectives) ?? _defaultElectives).toSet();
+    _electives = (_prefs.getStringList(_kElectives) ?? _defaultElectives)
+        .toSet();
     _knownCards = (_prefs.getStringList(_kKnown) ?? const <String>[]).toSet();
-    _wrongQuestions =
-        (_prefs.getStringList(_kWrong) ?? const <String>[]).toSet();
+    _wrongQuestions = (_prefs.getStringList(_kWrong) ?? const <String>[])
+        .toSet();
   }
 }
